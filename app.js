@@ -239,6 +239,20 @@ function findPerson(nq) {
 
 /* ---------- نالج بیس: حصے، کلیدی الفاظ، جوابات ---------- */
 var KB = [
+  /* ===== آن لائن AI ٹریننگ سیشن 1 — رجسٹریشن ===== */
+  {
+    id: "ai-training-registration",
+    keys: ["رجسٹریشن فارم", "آن لائن رجسٹریشن", "ٹریننگ رجسٹریشن", "سیشن رجسٹریشن", "رجسٹریشن", "رجسٹر", "AI ٹریننگ", "آن لائن ٹریننگ", "فارم لنک", "فارم"],
+    answer: [
+      "آن لائن AI ٹریننگ سیشن 1 کے لیے رجسٹریشن جاری ہے۔ یہ سیشن یکم دسمبر 2026 کو رات 8:00 سے 10:00 بجے گوگل میٹ پر منعقد ہوگا۔",
+      "",
+      "رجسٹریشن کے لیے درج ذیل فارم مکمل کریں:",
+      "https://forms.gle/1GXzUv7vzzhjhjBQ8",
+      "",
+      "فارم میں صوبہ منتخب کرنے پر صرف اسی صوبے کے اضلاع کی فہرست نظر آئے گی، اس لیے اپنا صوبہ اور ضلع درست منتخب کریں۔",
+      "رابطہ: 0300-9417168"
+    ].join("\n")
+  },
   /* ===== دستور 2026ء ===== */
   {
     id: "dastoor",
@@ -1497,7 +1511,20 @@ function addMsg(text, who) {
   var chat = document.getElementById("chat");
   var div = document.createElement("div");
   div.className = "msg " + who;
-  div.textContent = text;
+  // لنکس کو کلک ایبل بنائیں، باقی متن جوں کا توں رکھیں
+  var parts = String(text).split(/(https?:\/\/[^\s]+)/g);
+  parts.forEach(function (part) {
+    if (/^https?:\/\//.test(part)) {
+      var a = document.createElement("a");
+      a.href = part;
+      a.textContent = part;
+      a.target = "_blank";
+      a.rel = "noopener";
+      div.appendChild(a);
+    } else if (part) {
+      div.appendChild(document.createTextNode(part));
+    }
+  });
   chat.appendChild(div);
   chat.scrollTop = chat.scrollHeight;
   return div;
